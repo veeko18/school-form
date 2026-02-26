@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        background: linear-gradient(to right, #8c33bf, #272595);
+        min-height: 100vh; /*full screen height*/
+      }
+
+      h2 {
+        text-align: center;
+      }
+      form {
+        max-width: 400px;
+        margin: auto;
+      }
+      fieldset {
+        padding: 10px;
+        margin-bottom: 15px;
+        border: none;
+      }
+
+      legend {
+        font-weight: bold;
+      }
+      label {
+        display: block;
+        margin-top: 10px;
+      }
+      input[type="text"],
+      input[type="tel"],
+      input[type="email"] {
+        width: 100%;
+        padding: 8px;
+        box-sizing: border-box;
+      }
+      input.half {
+        width: 48%;
+        display: inline-block;
+        padding: 8px;
+        box-sizing: border-box;
+      }
+
+      label#border {
+        border: 1px solid #ccc;
+        padding: 10px;
+        display: inline-block;
+      }
+
+      .phone-error {
+        color: red;
+        font-size: 0.9em;
+        display: none;
+      }
+
+      .phone-valid {
+        color: green;
+        font-size: 0.9em;
+        display: none;
+      }
+
+      input.invalid {
+        border-color: red;
+      }
+
+      input.valid {
+        border-color: green;
+      }
+
+      button {
+        background-color: rgb(102, 102, 218);
+      }
+
+      .required {
+        color: red;
+        font-size: 0.8em;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h2>School Champion Registration Form</h2>
+      <form>
+        <fieldset>
+          <legend>School name: <span class="required">*</span></legend>
+          <input type="text" id="sname" name="sname" required />
+        </fieldset>
+
+        <fieldset>
+          <legend>Schooler name: <span class="required">*</span></legend>
+          <input
+            class="half"
+            type="text"
+            id="fname"
+            name="fname"
+            placeholder="First"
+            required
+          />
+          <input
+            class="half"
+            type="text"
+            id="lname"
+            name="lname"
+            placeholder="Last"
+            required
+          />
+        </fieldset>
+
+        <fieldset>
+          <legend>Parent name: <span class="required">*</span></legend>
+          <input
+            class="half"
+            type="text"
+            id="pfname"
+            name="pfname"
+            placeholder="First"
+            required
+          />
+          <input
+            class="half"
+            type="text"
+            id="plname"
+            name="plname"
+            placeholder="Last"
+            required
+          />
+        </fieldset>
+
+        <label class="all-space" for="phone"
+          >Parent phone: <span class="required">*</span></label
+        >
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          placeholder="123 456 7890"
+          pattern="^\d{3}\s\d{3}\s\d{4}$"
+          title="Format: ### ### ####"
+          required
+        />
+        <span class="phone-error" id="phone-error"
+          >Invalid format. Use: ### ### ####</span
+        >
+        <span class="phone-valid" id="phone-valid">✓ Valid phone number</span>
+
+        <label class="all-space" for="email">Parent email: <span class="required">*</span></label>
+        <input type="email" id="email" name="email" required />
+        <span class="phone-error" id="email-error">Invalid email format</span>
+        <span class="phone-valid" id="email-valid">✓ Valid email</span>
+
+        <label for="sport">Preferred sport: <span class="required">*</span></label>
+        <input type="text" id="sport" name="sport" required />
+
+        <br /><br />
+
+        <div style="text-align: center">
+          <fieldset>
+            <legend>Verification*</legend>
+            <label id="border">
+              <input type="checkbox" id="verify" name="verify" required />
+              I'm not a robot
+            </label>
+          </fieldset>
+
+          <br />
+          <button type="submit">Submit</button>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      const phoneInput = document.getElementById("phone");
+      const phoneError = document.getElementById("phone-error");
+      const phoneValid = document.getElementById("phone-valid");
+      const phonePattern = /^\d{3}\s\d{3}\s\d{4}$/;
+
+      /*
+      This code listens for every keystroke in the phone 
+      input and validates it in real-time.
+      Runs every time user types/deletes a character.
+      */
+      phoneInput.addEventListener("input", function () {
+        //Gets the current text in the input field
+        const value = this.value;
+
+        if (value === "") {
+          // Empty - hide all messages
+          this.classList.remove("valid", "invalid");
+          phoneError.style.display = "none";
+          phoneValid.style.display = "none";
+          //tests if value matches format
+        } else if (phonePattern.test(value)) {
+          // Valid
+          this.classList.remove("invalid");
+          this.classList.add("valid");
+          phoneError.style.display = "none";
+          phoneValid.style.display = "block";
+        } else {
+          // Invalid
+          this.classList.remove("valid");
+          this.classList.add("invalid");
+          phoneError.style.display = "block";
+          phoneValid.style.display = "none";
+        }
+      });
+
+      // Email validation
+      const emailInput = document.getElementById("email");
+      const emailError = document.getElementById("email-error");
+      const emailValid = document.getElementById("email-valid");
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      /*
+      This code listens for every keystroke in the email 
+      input and validates it in real-time.
+      Runs every time user types/deletes a character.
+      */
+      emailInput.addEventListener("input", function () {
+        //Gets the current text in the input field
+        const value = this.value;
+
+        if (value === "") {
+          // Empty - hide all messages
+          this.classList.remove("valid", "invalid");
+          emailError.style.display = "none";
+          emailValid.style.display = "none";
+          //tests if value matches email format
+        } else if (emailPattern.test(value)) {
+          // Valid
+          this.classList.remove("invalid");
+          this.classList.add("valid");
+          emailError.style.display = "none";
+          emailValid.style.display = "block";
+        } else {
+          // Invalid
+          this.classList.remove("valid");
+          this.classList.add("invalid");
+          emailError.style.display = "block";
+          emailValid.style.display = "none";
+        }
+      });
+    </script>
+  </body>
+</html>
